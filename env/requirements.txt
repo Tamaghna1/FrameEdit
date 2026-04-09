@@ -1,0 +1,32 @@
+# FrameEdit — pip requirements
+# ─────────────────────────────────────────────────────────────────────────────
+# PyTorch must be installed separately because the correct wheel depends on
+# your CUDA version.  Visit https://pytorch.org/get-started/locally/ and run
+# the command for your platform/CUDA before installing the rest of this file.
+#
+# Example for CUDA 11.8:
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+# Example for CUDA 12.1:
+#   pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+# CPU-only:
+#   pip install torch torchvision torchaudio
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Vision utilities
+opencv-python>=4.8
+Pillow>=10.0
+numpy>=1.24
+
+# Training helpers
+tqdm
+einops
+
+# Config / experiment tooling
+pyyaml
+hydra-core>=1.3
+omegaconf>=2.3
+
+# HuggingFace ecosystem
+accelerate>=0.25
+transformers>=4.36
+diffusers>=0.25
