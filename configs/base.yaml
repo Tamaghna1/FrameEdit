@@ -1,0 +1,25 @@
+# configs/base.yaml
+# ─────────────────────────────────────────────────────────────────────────────
+# Base configuration for FrameEdit.
+# Override any field via CLI with Hydra syntax:
+#   python train.py dataset_root=/data/my_dataset device=cuda:1
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Data ─────────────────────────────────────────────────────────────────────
+dataset_root: /data/howto_frames        # root directory of your frame dataset
+checkpoints_root: /checkpoints/frameedit # where model checkpoints are stored/loaded
+
+# ── Outputs ──────────────────────────────────────────────────────────────────
+default_output_dir: outputs/runs        # default directory for experiment outputs
+
+# ── Hardware ─────────────────────────────────────────────────────────────────
+device: cuda                            # "cuda", "cuda:0", "cpu"
+precision: fp16                         # "fp32", "fp16", "bf16"
+
+# ── Reproducibility ──────────────────────────────────────────────────────────
+seed: 42
+
+# ── External repos ───────────────────────────────────────────────────────────
+# Paths are relative to the repo root; populated by scripts/setup.sh
+genhowto_dir: external/GenHowTo
+showhowto_dir: external/ShowHowTo

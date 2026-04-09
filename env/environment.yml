@@ -1,0 +1,32 @@
+name: frameedit
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  # Deep-learning stack — adjust the cudatoolkit version to match your driver
+  - pytorch::pytorch>=2.1
+  - pytorch::torchvision>=0.16
+  - pytorch::torchaudio>=2.1
+  - pytorch::pytorch-cuda=11.8   # change to 12.1 for newer GPUs
+  # Vision utilities
+  - conda-forge::opencv>=4.8
+  - conda-forge::pillow>=10.0
+  - conda-forge::numpy>=1.24
+  - conda-forge::tqdm
+  - conda-forge::einops
+  # Config / experiment tooling
+  - conda-forge::pyyaml
+  - conda-forge::hydra-core>=1.3
+  - conda-forge::omegaconf>=2.3
+  # HuggingFace
+  - conda-forge::accelerate>=0.25
+  - conda-forge::transformers>=4.36
+  # Media
+  - conda-forge::ffmpeg
+  - pip:
+      # Any packages not available via conda channels
+      - diffusers>=0.25
